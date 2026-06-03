@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>She Can Foundation – Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --p1:#ff6b9d;--p2:#ff8fb1;--p3:#ffb3c6;
+  --g1:#a855f7;--g2:#ec4899;
+  --y1:#ffd166;--y2:#ffec99;
+  --bg1:#fff0f6;--bg2:#fce7f3;
+  --card:#ffffffee;
+  --ink:#3d1a2e;--ink2:#7a3d5a;--muted:#b07090;
+  --success:#10b981;--red:#f43f5e;
+  --border:#ffc8dc;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem 1rem;
+  overflow-x:hidden;
+  position:relative;
+  background:#fff0f8;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E🌸%3C/text%3E%3C/svg%3E") 12 12, auto;
+}
+
+/* ===== ANIMATED SKY BACKGROUND ===== */
+.sky{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 100% 60% at 20% 0%, #ffd6e8 0%, transparent 55%),
+    radial-gradient(ellipse 80% 80% at 85% 100%, #e8d5ff 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 60% 40%, #ffe4f0 0%, transparent 60%),
+    linear-gradient(160deg,#fff4f9 0%,#fce9f5 50%,#f0e4ff 100%);
+  animation:skyShift 12s ease-in-out infinite alternate;
+}
+@keyframes skyShift{
+  0%{filter:hue-rotate(0deg) brightness(1)}
+  100%{filter:hue-rotate(15deg) brightness(1.03)}
+}
+
+/* ===== FLOATING SAKURA PETALS ===== */
+.petals-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.petal{
+  position:absolute;top:-60px;
+  font-size:1.2rem;
+  animation:petalFall linear infinite;
+  opacity:0;
+  filter:drop-shadow(0 2px 4px rgba(255,100,150,0.3));
+}
+@keyframes petalFall{
+  0%{opacity:0;transform:translateY(0) rotate(0deg) scale(.8)}
+  10%{opacity:.9}
+  90%{opacity:.7}
+  100%{opacity:0;transform:translateY(110vh) rotate(720deg) translateX(80px) scale(1.1)}
+}
+
+/* ===== SPARKLES ===== */
+.sparkle{
+  position:fixed;pointer-events:none;z-index:2;
+  width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle,#fff,var(--p1));
+  animation:sparkleAnim 1s ease-out forwards;
+}
+@keyframes sparkleAnim{
+  0%{opacity:1;transform:scale(0) translate(0,0)}
+  50%{opacity:1;transform:scale(1.5)}
+  100%{opacity:0;transform:scale(0)}
+}
+
+/* ===== DECORATIVE BLOBS ===== */
+.blob{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;animation:blobDrift ease-in-out infinite alternate}
+.blob1{width:500px;height:500px;background:rgba(255,107,157,0.18);top:-150px;right:-100px;animation-duration:14s}
+.blob2{width:400px;height:400px;background:rgba(168,85,247,0.12);bottom:-100px;left:-80px;animation-duration:18s}
+.blob3{width:300px;height:300px;background:rgba(255,209,102,0.15);top:40%;left:40%;animation-duration:11s}
+@keyframes blobDrift{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(30px,20px) scale(1.08)}
+}
+
+/* ===== MAIN CARD ===== */
+.card-outer{
+  position:relative;z-index:10;
+  width:100%;max-width:560px;
+  animation:cardBounceIn 1s cubic-bezier(.22,.68,0,1.15) both;
+}
+@keyframes cardBounceIn{
+  0%{opacity:0;transform:translateY(60px) scale(.9) rotate(-1deg)}
+  60%{transform:translateY(-8px) scale(1.01) rotate(.3deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+
+/* Glow ring around card */
+.card-glow{
+  position:absolute;inset:-3px;
+  border-radius:34px;
+  background:linear-gradient(135deg,#ff6b9d,#a855f7,#ff6b9d,#ffd166);
+  background-size:300% 300%;
+  animation:glowRotate 4s linear infinite;
+  filter:blur(8px);
+  opacity:.7;
+  z-index:-1;
+}
+@keyframes glowRotate{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(20px) saturate(1.8);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);
+  border-radius:32px;
+  border:1.5px solid rgba(255,180,210,0.6);
+  overflow:hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.9) inset,
+    0 20px 60px rgba(255,107,157,0.15),
+    0 40px 100px rgba(168,85,247,0.10);
+}
+
+/* ===== HEADER ===== */
+.card-header{
+  position:relative;overflow:hidden;
+  padding:2.6rem 2.6rem 2.2rem;
+  background:linear-gradient(135deg,#ff6b9d 0%,#f472b6 40%,#c084fc 80%,#a855f7 100%);
+}
+
+/* Shimmer overlay */
+.card-header::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.25) 50%,transparent 65%);
+  background-size:200% 100%;
+  animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* Bubble decorations */
+.header-bubble{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+}
+.hb1{width:120px;height:120px;top:-40px;right:-30px}
+.hb2{width:70px;height:70px;top:20px;right:80px;background:rgba(255,255,255,0.07)}
+.hb3{width:45px;height:45px;bottom:15px;right:30px}
+.hb4{width:90px;height:90px;bottom:-30px;left:200px;background:rgba(255,255,255,0.06)}
+
+.logo-row{
+  display:flex;align-items:center;gap:.8rem;
+  margin-bottom:1.4rem;
+  position:relative;z-index:1;
+}
+.logo-bloom{
+  width:52px;height:52px;
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(10px);
+  border:2px solid rgba(255,255,255,0.45);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;
+  box-shadow:0 4px 16px rgba(255,100,150,0.25);
+  animation:logoFloat 3s ease-in-out infinite alternate;
+}
+@keyframes logoFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+
+.brand-name{
+  font-family:'Playfair Display',serif;
+  color:#fff;
+  font-size:1.15rem;
+  font-weight:700;
+  text-shadow:0 2px 8px rgba(150,30,80,0.3);
+}
+.brand-tag{
+  font-size:.75rem;
+  color:rgba(255,255,255,0.7);
+  font-weight:400;
+  letter-spacing:.05em;
+}
+
+.header-title{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;
+  font-weight:700;
+  color:#fff;
+  line-height:1.15;
+  text-shadow:0 2px 12px rgba(120,20,70,0.3);
+  position:relative;z-index:1;
+  margin-bottom:.5rem;
+}
+.header-title span{
+  font-style:italic;
+  background:linear-gradient(90deg,#fff,#ffe8f4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.header-sub{
+  color:rgba(255,255,255,0.82);
+  font-size:.92rem;
+  font-weight:400;
+  line-height:1.6;
+  position:relative;z-index:1;
+}
+
+/* Flowers row */
+.flowers-row{
+  position:relative;z-index:1;
+  margin-top:1.4rem;
+  display:flex;gap:6px;
+}
+.flower-chip{
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:20px;
+  padding:.25rem .7rem;
+  font-size:.75rem;
+  color:rgba(255,255,255,0.9);
+  font-weight:500;
+  backdrop-filter:blur(4px);
+  display:flex;align-items:center;gap:.3rem;
+}
+
+/* ===== BODY ===== */
+.card-body{padding:2.4rem 2.6rem 2.6rem;position:relative}
+
+/* Subtle dot grid */
+.card-body::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,107,157,0.12) 1px,transparent 1px);
+  background-size:22px 22px;
+  pointer-events:none;
+  opacity:.6;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap{
+  display:flex;align-items:center;gap:.8rem;
+  margin-bottom:1.8rem;
+  position:relative;z-index:1;
+}
+.progress-track{
+  flex:1;height:6px;
+  background:rgba(255,107,157,0.15);
+  border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;border-radius:99px;width:0%;
+  background:linear-gradient(90deg,#ff6b9d,#a855f7);
+  transition:width .5s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 10px rgba(255,107,157,0.5);
+}
+.progress-label{
+  font-size:.72rem;font-weight:700;
+  color:var(--p1);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* ===== FIELDS ===== */
+.field{
+  margin-bottom:1.4rem;
+  position:relative;z-index:1;
+  opacity:0;
+  animation:fieldSlide .5s ease both;
+}
+.field:nth-child(1){animation-delay:.15s}
+.field:nth-child(2){animation-delay:.25s}
+.field:nth-child(3){animation-delay:.35s}
+.field:nth-child(4){animation-delay:.45s}
+.field:nth-child(5){animation-delay:.55s}
+@keyframes fieldSlide{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+label{
+  display:flex;align-items:center;gap:.4rem;
+  font-size:.78rem;font-weight:700;
+  color:var(--ink2);
+  letter-spacing:.07em;text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+label .req{color:var(--p1);font-size:1rem;line-height:1}
+label .lbl-icon{font-size:.95rem}
+
+.input-wrap{position:relative}
+.inp-icon{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  font-size:1rem;pointer-events:none;
+  transition:transform .3s,filter .3s;
+  filter:grayscale(.3);
+  line-height:1;
+}
+textarea~.inp-icon{top:16px;transform:none}
+
+input,textarea,select{
+  width:100%;
+  padding:.82rem 1rem .82rem 2.9rem;
+  background:rgba(255,240,248,0.7);
+  border:2px solid rgba(255,180,210,0.5);
+  border-radius:16px;
+  font-family:'Nunito',sans-serif;
+  font-size:.95rem;color:var(--ink);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  outline:none;-webkit-appearance:none;appearance:none;
+  box-shadow:0 2px 8px rgba(255,107,157,0.06);
+}
+textarea{resize:vertical;min-height:130px;line-height:1.65;padding-top:.9rem}
+input::placeholder,textarea::placeholder{color:#d4a0b8;font-weight:400}
+
+input:focus,textarea:focus,select:focus{
+  border-color:var(--p1);
+  background:rgba(255,255,255,0.95);
+  box-shadow:0 0 0 4px rgba(255,107,157,0.15),0 4px 16px rgba(255,107,157,0.12);
+  transform:translateY(-1px);
+}
+input:focus~.inp-icon,textarea:focus~.inp-icon{
+  transform:translateY(-50%) scale(1.2) rotate(-10deg);
+  filter:none;
+}
+textarea:focus~.inp-icon{transform:scale(1.2) rotate(-10deg)}
+
+input.valid,textarea.valid,select.valid{
+  border-color:#10b981;
+  background:rgba(240,255,248,0.8);
+}
+input.invalid,textarea.invalid,select.invalid{
+  border-color:var(--red);
+  box-shadow:0 0 0 4px rgba(244,63,94,0.10);
+  animation:shake .4s ease;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+.err-msg{
+  display:none;
+  font-size:.77rem;color:var(--red);
+  margin-top:.3rem;padding-left:.4rem;
+  font-weight:600;
+}
+.err-msg.show{display:flex;align-items:center;gap:.3rem}
+.err-msg::before{content:'✦';font-size:.6rem}
+
+/* Two col */
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* Select */
+select{
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff6b9d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:calc(100% - 14px) center;
+  background-color:rgba(255,240,248,0.7);
+  padding-right:2.5rem;
+}
+
+/* Char count */
+.char-row{display:flex;justify-content:space-between;align-items:center;margin-top:.35rem}
+.char-count{font-size:.73rem;color:var(--muted);font-weight:600;transition:color .2s}
+.char-count.warn{color:var(--y1)}
+.char-count.over{color:var(--red)}
+
+/* ===== SUBMIT BUTTON ===== */
+.btn-wrap{position:relative;z-index:1}
+.btn{
+  width:100%;padding:1rem 1.5rem;
+  background:linear-gradient(135deg,#ff6b9d 0%,#f43f9e 40%,#a855f7 100%);
+  background-size:200% 200%;
+  color:#fff;border:none;border-radius:18px;
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;
+  letter-spacing:.04em;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:
+    0 6px 28px rgba(255,107,157,0.45),
+    0 2px 8px rgba(168,85,247,0.25),
+    0 0 0 1px rgba(255,255,255,0.2) inset;
+  animation:btnGradient 3s ease infinite;
+}
+@keyframes btnGradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,0.3) 50%,transparent 70%);
+  background-size:200% 100%;
+  animation:btnShimmer 2.5s linear infinite;
+}
+@keyframes btnShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+.btn:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 12px 40px rgba(255,107,157,0.55),0 4px 16px rgba(168,85,247,0.3)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+
+.btn-inner{display:flex;align-items:center;justify-content:center;gap:.7rem;position:relative;z-index:1}
+.btn-emoji{font-size:1.2rem;animation:btnBounce 1.5s ease-in-out infinite}
+@keyframes btnBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* Ripple */
+.ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.35);
+  transform:scale(0);
+  animation:rip .6s linear;
+  pointer-events:none;
+}
+@keyframes rip{to{transform:scale(6);opacity:0}}
+
+/* ===== FOOTER ===== */
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:1.4rem;
+  position:relative;z-index:1;
+}
+.secure-tag{
+  display:flex;align-items:center;gap:.4rem;
+  background:rgba(16,185,129,0.1);
+  border:1px solid rgba(16,185,129,0.2);
+  border-radius:20px;
+  padding:.28rem .75rem;
+  font-size:.72rem;font-weight:700;color:#059669;
+  letter-spacing:.04em;
+}
+.heart-tag{font-size:.78rem;color:var(--muted);font-weight:500}
+.heart-tag strong{color:var(--p1)}
+
+/* ===== SUCCESS ===== */
+.success-overlay{
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:2.5rem 2.6rem 3rem;
+  position:relative;z-index:1;
+}
+.success-overlay.show{
+  display:flex;
+  animation:successPop .7s cubic-bezier(.22,.68,0,1.2) both;
+}
+@keyframes successPop{
+  from{opacity:0;transform:scale(.8) rotate(-2deg)}
+  to{opacity:1;transform:scale(1) rotate(0)}
+}
+
+.success-ring{
+  position:relative;
+  width:110px;height:110px;
+  margin-bottom:1.6rem;
+}
+.success-ring::before{
+  content:'';position:absolute;inset:-8px;
+  border-radius:50%;
+  border:3px solid transparent;
+  background:linear-gradient(white,white) padding-box,
+    linear-gradient(135deg,#ff6b9d,#a855f7,#ffd166) border-box;
+  animation:ringRotate 3s linear infinite;
+}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.success-circle{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#10b981,#34d399);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;
+  box-shadow:0 8px 32px rgba(16,185,129,0.35);
+  animation:circlePop .6s cubic-bezier(.22,.68,0,1.4) .1s both;
+}
+@keyframes circlePop{from{transform:scale(.3)}to{transform:scale(1)}}
+
+.success-title{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--ink);margin-bottom:.5rem;
+}
+.success-msg{
+  color:var(--muted);font-size:.93rem;line-height:1.7;
+  max-width:300px;margin-bottom:1.6rem;
+}
+.success-msg strong{color:var(--p1);font-weight:700}
+
+.confirm-card{
+  background:linear-gradient(135deg,rgba(255,107,157,0.08),rgba(168,85,247,0.08));
+  border:1.5px solid rgba(255,107,157,0.2);
+  border-radius:16px;
+  padding:1rem 1.4rem;
+  width:100%;max-width:320px;
+  margin-bottom:1.8rem;
+  text-align:left;
+}
+.confirm-row{
+  display:flex;align-items:center;gap:.7rem;
+  font-size:.85rem;color:var(--ink2);font-weight:500;
+}
+.confirm-row+.confirm-row{margin-top:.6rem}
+.confirm-icon{font-size:1rem}
+
+.btn-reset{
+  padding:.7rem 2.2rem;
+  background:transparent;
+  border:2px solid var(--p1);
+  border-radius:14px;
+  font-family:'Nunito',sans-serif;
+  font-size:.92rem;font-weight:700;
+  color:var(--p1);cursor:pointer;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  letter-spacing:.03em;
+}
+.btn-reset:hover{
+  background:linear-gradient(135deg,#ff6b9d,#a855f7);
+  border-color:transparent;color:#fff;
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 8px 24px rgba(255,107,157,0.35);
+}
+
+/* ===== PAGE FOOTER ===== */
+.page-footer{
+  position:relative;z-index:10;
+  margin-top:1.4rem;
+  text-align:center;
+  font-size:.78rem;
+  color:rgba(180,120,150,0.8);
+  font-weight:500;
+}
+.page-footer strong{color:var(--p1)}
+
+@media(max-width:540px){
+  .card-header{padding:2rem 1.8rem 1.8rem}
+  .card-body{padding:2rem 1.8rem 2.2rem}
+  .header-title{font-size:1.9rem}
+  .field-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="petals-layer" id="petalsLayer"></div>
+
+<div class="card-outer">
+  <div class="card-glow"></div>
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="header-bubble hb1"></div>
+      <div class="header-bubble hb2"></div>
+      <div class="header-bubble hb3"></div>
+      <div class="header-bubble hb4"></div>
+
+      <div class="logo-row">
+        <div class="logo-bloom">🌸</div>
+        <div>
+          <div class="brand-name">She Can Foundation</div>
+          <div class="brand-tag">Empowering Women Since 2018</div>
+        </div>
+      </div>
+
+      <h1 class="header-title">Say Hello,<br><span>We're Listening</span> 💌</h1>
+      <p class="header-sub">Drop us a message and our team will respond within 1–2 business days with warmth &amp; care.</p>
+
+      <div class="flowers-row">
+        <div class="flower-chip">🌷 Friendly</div>
+        <div class="flower-chip">✨ Safe Space</div>
+        <div class="flower-chip">🕊️ Confidential</div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="card-body" id="cardBody">
+
+      <div class="success-overlay" id="successOverlay">
+        <div class="success-ring">
+          <div class="success-circle">✓</div>
+        </div>
+        <h2 class="success-title">Yay! Sent! 🎉</h2>
+        <p class="success-msg">Thank you for reaching out to <strong>She Can Foundation</strong>. We've received your message and will reply soon!</p>
+        <div class="confirm-card">
+          <div class="confirm-row"><span class="confirm-icon">👩</span><span id="confirmName">—</span></div>
+          <div class="confirm-row"><span class="confirm-icon">✉️</span><span id="confirmEmail">—</span></div>
+          <div class="confirm-row"><span class="confirm-icon">🏷️</span><span id="confirmTopic">—</span></div>
+        </div>
+        <button class="btn-reset" id="resetBtn">💌 Send Another Message</button>
+      </div>
+
+      <div id="formSection">
+        <!-- Progress -->
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label" id="progressLabel">Let's go! ✨</div>
+        </div>
+
+        <form id="contactForm" novalidate>
+
+          <div class="field-row">
+            <div class="field">
+              <label><span class="lbl-icon">👤</span> First Name <span class="req">*</span></label>
+              <div class="input-wrap">
+                <input type="text" id="fname" placeholder="Priya" autocomplete="given-name"/>
+                <span class="inp-icon">🌸</span>
+              </div>
+              <div class="err-msg" id="fnameErr">Enter your first name</div>
+            </div>
+            <div class="field">
+              <label><span class="lbl-icon">👤</span> Last Name <span class="req">*</span></label>
+              <div class="input-wrap">
+                <input type="text" id="lname" placeholder="Sharma" autocomplete="family-name"/>
+                <span class="inp-icon">🌸</span>
+              </div>
+              <div class="err-msg" id="lnameErr">Enter your last name</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span class="lbl-icon">✉️</span> Email Address <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+              <span class="inp-icon">💌</span>
+            </div>
+            <div class="err-msg" id="emailErr">Enter a valid email address</div>
+          </div>
+
+          <div class="field">
+            <label><span class="lbl-icon">🏷️</span> Topic <span class="req">*</span></label>
+            <div class="input-wrap">
+              <select id="topic">
+                <option value="" disabled selected>Choose a topic…</option>
+                <option value="volunteer">🤝 Volunteering &amp; Partnerships</option>
+                <option value="support">💜 Support &amp; Resources</option>
+                <option value="donation">💝 Donations &amp; Funding</option>
+                <option value="media">📢 Media &amp; Press</option>
+                <option value="general">💬 General Enquiry</option>
+                <option value="other">🌸 Other</option>
+              </select>
+              <span class="inp-icon">🏷️</span>
+            </div>
+            <div class="err-msg" id="topicErr">Please select a topic</div>
+          </div>
+
+          <div class="field">
+            <label><span class="lbl-icon">💬</span> Your Message <span class="req">*</span></label>
+            <div class="input-wrap">
+              <textarea id="message" placeholder="Write your message here… We'd love to hear from you 🌷" maxlength="600"></textarea>
+              <span class="inp-icon">💬</span>
+            </div>
+            <div class="char-row">
+              <div class="err-msg" id="msgErr" style="margin:0">Message needs 10+ characters</div>
+              <div class="char-count" id="charCount">0 / 600</div>
+            </div>
+          </div>
+
+          <div class="field btn-wrap">
+            <button type="submit" class="btn" id="submitBtn">
+              <span class="btn-inner">
+                <span class="btn-emoji">💌</span>
+                <span>Send My Message</span>
+              </span>
+            </button>
+          </div>
+
+        </form>
+
+        <div class="card-footer">
+          <div class="secure-tag">🔒 100% Secure &amp; Private</div>
+          <div class="heart-tag">Made with 💗 for <strong>She Can</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">✨ She Can Foundation · Empowering Women Everywhere 🌸</div>
+
+<script>
+// ===== FALLING PETALS =====
+const petals=['🌸','🌺','🌼','🌷','✿','❀','🏵️'];
+const layer=document.getElementById('petalsLayer');
+function spawnPetal(){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.textContent=petals[Math.floor(Math.random()*petals.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(.7+Math.random()*.9)+'rem';
+  const dur=6+Math.random()*10;
+  const delay=Math.random()*4;
+  p.style.animation=`petalFall ${dur}s ${delay}s linear forwards`;
+  layer.appendChild(p);
+  setTimeout(()=>p.remove(),(dur+delay)*1000+200);
+}
+for(let i=0;i<18;i++)setTimeout(spawnPetal,i*600);
+setInterval(()=>spawnPetal(),900);
+
+// ===== SPARKLES ON CLICK =====
+document.addEventListener('click',function(e){
+  for(let i=0;i<6;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    const angle=Math.random()*360;
+    const dist=20+Math.random()*40;
+    s.style.left=(e.clientX+Math.cos(angle*Math.PI/180)*dist-3)+'px';
+    s.style.top=(e.clientY+Math.sin(angle*Math.PI/180)*dist-3)+'px';
+    s.style.background=`radial-gradient(circle,#fff,${['#ff6b9d','#a855f7','#ffd166','#34d399'][Math.floor(Math.random()*4)]})`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+});
+
+// ===== FORM LOGIC =====
+const fnameEl=document.getElementById('fname');
+const lnameEl=document.getElementById('lname');
+const emailEl=document.getElementById('email');
+const topicEl=document.getElementById('topic');
+const msgEl=document.getElementById('message');
+const charCount=document.getElementById('charCount');
+const progressFill=document.getElementById('progressFill');
+const progressLabel=document.getElementById('progressLabel');
+const submitBtn=document.getElementById('submitBtn');
+const form=document.getElementById('contactForm');
+const formSec=document.getElementById('formSection');
+const overlay=document.getElementById('successOverlay');
+const resetBtn=document.getElementById('resetBtn');
+
+const labels=['Just starting… 🌱','Looking good! 🌸','Almost there! ✨','Ready to send! 💌'];
+
+function setV(el,eid){el.classList.remove('invalid');el.classList.add('valid');document.getElementById(eid).classList.remove('show');return true}
+function setI(el,eid){el.classList.remove('valid');el.classList.add('invalid');document.getElementById(eid).classList.add('show');return false}
+function vF(){return fnameEl.value.trim().length>=2?setV(fnameEl,'fnameErr'):setI(fnameEl,'fnameErr')}
+function vL(){return lnameEl.value.trim().length>=2?setV(lnameEl,'lnameErr'):setI(lnameEl,'lnameErr')}
+function vE(){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())?setV(emailEl,'emailErr'):setI(emailEl,'emailErr')}
+function vT(){return topicEl.value?setV(topicEl,'topicErr'):setI(topicEl,'topicErr')}
+function vM(){return msgEl.value.trim().length>=10?setV(msgEl,'msgErr'):setI(msgEl,'msgErr')}
+
+function updateProgress(){
+  const s=[
+    fnameEl.value.trim().length>=2,
+    lnameEl.value.trim().length>=2,
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()),
+    !!topicEl.value,
+    msgEl.value.trim().length>=10
+  ];
+  const n=s.filter(Boolean).length;
+  const pct=n*20;
+  progressFill.style.width=pct+'%';
+  const idx=n<2?0:n<4?1:n<5?2:3;
+  progressLabel.textContent=labels[idx];
+}
+
+[[fnameEl,vF,'fnameErr'],[lnameEl,vL,'lnameErr'],[emailEl,vE,'emailErr']].forEach(([el,fn])=>{
+  el.addEventListener('blur',fn);
+  el.addEventListener('input',()=>{if(el.classList.contains('invalid'))fn();updateProgress()});
+});
+topicEl.addEventListener('change',()=>{vT();updateProgress()});
+msgEl.addEventListener('input',()=>{
+  if(msgEl.classList.contains('invalid'))vM();
+  const l=msgEl.value.length;
+  charCount.textContent=`${l} / 600`;
+  charCount.className='char-count'+(l>500?' warn':'')+(l>=590?' over':'');
+  updateProgress();
+});
+msgEl.addEventListener('blur',vM);
+
+submitBtn.addEventListener('click',function(e){
+  const r=this.getBoundingClientRect();
+  const rp=document.createElement('span');
+  rp.className='ripple';
+  const sz=Math.max(r.width,r.height);
+  rp.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-r.left-sz/2}px;top:${e.clientY-r.top-sz/2}px`;
+  this.appendChild(rp);setTimeout(()=>rp.remove(),700);
+});
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  const ok=vF()&vL()&vE()&vT()&vM();
+  if(!ok)return;
+  submitBtn.disabled=true;
+  submitBtn.querySelector('.btn-inner').innerHTML='<span style="animation:btnBounce 1s infinite">⏳</span><span>Sending your message…</span>';
+  // Burst petals on success
+  for(let i=0;i<12;i++)setTimeout(spawnPetal,i*100);
+  setTimeout(()=>{
+    document.getElementById('confirmName').textContent=fnameEl.value.trim()+' '+lnameEl.value.trim();
+    document.getElementById('confirmEmail').textContent=emailEl.value.trim();
+    document.getElementById('confirmTopic').textContent=topicEl.options[topicEl.selectedIndex].text;
+    formSec.style.display='none';
+    overlay.classList.add('show');
+  },1200);
+});
+
+resetBtn.addEventListener('click',function(){
+  form.reset();
+  [fnameEl,lnameEl,emailEl,topicEl,msgEl].forEach(el=>el.classList.remove('valid','invalid'));
+  ['fnameErr','lnameErr','emailErr','topicErr','msgErr'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  charCount.textContent='0 / 600';charCount.className='char-count';
+  progressFill.style.width='0%';progressLabel.textContent='Let\'s go! ✨';
+  overlay.classList.remove('show');
+  formSec.style.display='';
+  submitBtn.disabled=false;
+  submitBtn.querySelector('.btn-inner').innerHTML='<span class="btn-emoji">💌</span><span>Send My Message</span>';
+});
+</script>
+</body>
+</html>

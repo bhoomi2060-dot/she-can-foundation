@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>She Can Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0a0008;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.3rem 4rem;
+      background: linear-gradient(180deg, rgba(10,0,8,.95) 0%, transparent 100%);
+      transition: background .4s;
+    }
+    nav.solid { background: rgba(10,0,8,.97); box-shadow: 0 2px 20px rgba(0,0,0,.5); }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: #fff; letter-spacing: .03em;
+    }
+    .brand span { color: #ff6b8a; }
+    .nav-right { display: flex; align-items: center; gap: .8rem; }
+    .nav-btn {
+      background: #e8476a; color: #fff; border: none;
+      padding: .5rem 1.4rem; border-radius: 4px;
+      font-size: .88rem; font-weight: 600; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s, transform .15s;
+    }
+    .nav-btn:hover { background: #c73358; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* animated gradient bg */
+    .hero-bg {
+      position: absolute; inset: -50%;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        #1a0010 0deg, #3d0025 60deg, #1a0010 120deg,
+        #0d0020 180deg, #1a0010 240deg, #2d0018 300deg, #1a0010 360deg
+      );
+      animation: rotateBg 20s linear infinite;
+      opacity: .8;
+    }
+    @keyframes rotateBg {
+      to { transform: rotate(360deg); }
+    }
+
+    /* floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); pointer-events: none;
+      animation: floatOrb ease-in-out infinite;
+    }
+    .orb1 { width:500px;height:500px; background:rgba(232,71,106,.2); top:-100px;left:-100px; animation-duration:12s; }
+    .orb2 { width:400px;height:400px; background:rgba(180,40,90,.15); bottom:-80px;right:-80px; animation-duration:15s;animation-delay:-5s; }
+    .orb3 { width:300px;height:300px; background:rgba(255,120,160,.1); top:40%;left:60%; animation-duration:10s;animation-delay:-3s; }
+    @keyframes floatOrb {
+      0%,100% { transform: translate(0,0); }
+      50% { transform: translate(30px,-30px); }
+    }
+
+    /* poster tiles */
+    .tiles {
+      position: absolute; inset: 0; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 8px; padding: 8px;
+      transform: perspective(800px) rotateX(8deg) scale(1.15);
+      opacity: .35;
+    }
+    .tile {
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      transition: opacity .3s;
+    }
+    .tile:nth-child(odd)  { animation: tileFloat 6s ease-in-out infinite; }
+    .tile:nth-child(even) { animation: tileFloat 6s ease-in-out infinite reverse; }
+    @keyframes tileFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .t1  { background: linear-gradient(135deg,#6a0572,#ab2d7a); }
+    .t2  { background: linear-gradient(135deg,#1a237e,#3949ab); }
+    .t3  { background: linear-gradient(135deg,#b71c1c,#e53935); }
+    .t4  { background: linear-gradient(135deg,#1b5e20,#388e3c); }
+    .t5  { background: linear-gradient(135deg,#e65100,#f57c00); }
+    .t6  { background: linear-gradient(135deg,#880e4f,#c2185b); }
+    .t7  { background: linear-gradient(135deg,#0d47a1,#1976d2); }
+    .t8  { background: linear-gradient(135deg,#4a148c,#7b1fa2); }
+    .t9  { background: linear-gradient(135deg,#004d40,#00796b); }
+    .t10 { background: linear-gradient(135deg,#bf360c,#e64a19); }
+    .t11 { background: linear-gradient(135deg,#37474f,#546e7a); }
+    .t12 { background: linear-gradient(135deg,#33691e,#558b2f); }
+    .t13 { background: linear-gradient(135deg,#7b1fa2,#9c27b0); }
+    .t14 { background: linear-gradient(135deg,#c62828,#d32f2f); }
+    .t15 { background: linear-gradient(135deg,#006064,#00838f); }
+    .t16 { background: linear-gradient(135deg,#4e342e,#6d4c41); }
+    .t17 { background: linear-gradient(135deg,#880e4f,#ad1457); }
+    .t18 { background: linear-gradient(135deg,#1a237e,#283593); }
+    .t19 { background: linear-gradient(135deg,#b71c1c,#c62828); }
+    .t20 { background: linear-gradient(135deg,#1b5e20,#2e7d32); }
+    .t21 { background: linear-gradient(135deg,#e65100,#ef6c00); }
+    .t22 { background: linear-gradient(135deg,#6a0572,#8e24aa); }
+    .t23 { background: linear-gradient(135deg,#0d47a1,#1565c0); }
+    .t24 { background: linear-gradient(135deg,#004d40,#00695c); }
+    .t25 { background: linear-gradient(135deg,#37474f,#455a64); }
+    .t26 { background: linear-gradient(135deg,#bf360c,#d84315); }
+    .t27 { background: linear-gradient(135deg,#4a148c,#6a1b9a); }
+    .t28 { background: linear-gradient(135deg,#33691e,#689f38); }
+    .t29 { background: linear-gradient(135deg,#880e4f,#d81b60); }
+    .t30 { background: linear-gradient(135deg,#1a237e,#3f51b5); }
+    .t31 { background: linear-gradient(135deg,#006064,#0097a7); }
+    .t32 { background: linear-gradient(135deg,#e65100,#f4511e); }
+
+    /* overlays */
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 50%, rgba(10,0,8,.75) 0%, rgba(10,0,8,.3) 70%),
+        linear-gradient(180deg, rgba(10,0,8,.7) 0%, transparent 30%, transparent 70%, rgba(10,0,8,.9) 100%);
+    }
+
+    /* bottom glow */
+    .bottom-glow {
+      position: absolute; bottom: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 1000px; height: 260px;
+      background: radial-gradient(ellipse, rgba(232,71,106,.5) 0%, transparent 65%);
+      z-index: 3; pointer-events: none;
+    }
+    .bottom-line {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent 0%, #e8476a 25%, #ff8fab 50%, #e8476a 75%, transparent 100%);
+      z-index: 4;
+    }
+
+    /* hero content */
+    .hero-content {
+      position: relative; z-index: 5;
+      max-width: 720px; padding: 0 2rem;
+      animation: heroIn .9s cubic-bezier(.22,.68,0,1.1) both;
+    }
+    @keyframes heroIn {
+      from { opacity:0; transform: translateY(40px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(232,71,106,.15);
+      border: 1px solid rgba(232,71,106,.4);
+      border-radius: 50px; padding: .4rem 1.1rem;
+      font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: #ff8fab;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700; line-height: 1.05;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 4px 30px rgba(0,0,0,.6);
+    }
+    .hero-content h1 em {
+      font-style: italic; color: #ff6b8a;
+      position: relative;
+    }
+
+    .hero-content .tagline {
+      font-size: 1.05rem; font-weight: 500;
+      color: rgba(255,255,255,.85);
+      margin-bottom: .6rem;
+      letter-spacing: .01em;
+    }
+    .hero-content .sub {
+      font-size: .92rem; font-weight: 300;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 2.2rem; line-height: 1.6;
+    }
+
+    /* email row */
+    .email-row {
+      display: flex; gap: .5rem;
+      max-width: 560px; margin: 0 auto;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 6px; padding: .4rem .4rem .4rem .8rem;
+      backdrop-filter: blur(12px);
+      transition: border-color .2s;
+    }
+    .email-row:focus-within {
+      border-color: rgba(232,71,106,.6);
+      box-shadow: 0 0 0 3px rgba(232,71,106,.12);
+    }
+    .email-row input {
+      flex: 1; background: transparent; border: none;
+      color: #fff; font-size: .95rem;
+      font-family: 'DM Sans', sans-serif; outline: none;
+      padding: .4rem 0;
+    }
+    .email-row input::placeholder { color: rgba(255,255,255,.4); }
+    .email-row button {
+      background: #e8476a; color: #fff; border: none;
+      border-radius: 4px; padding: .75rem 1.6rem;
+      font-size: .95rem; font-weight: 700; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+      transition: background .2s, transform .15s;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .email-row button:hover { background: #c73358; transform: scale(1.02); }
+    .email-row button .arr { font-size: 1.1rem; }
+
+    /* ── STATS ── */
+    .stats {
+      background: linear-gradient(180deg, #0a0008, #0f000d);
+      border-top: 1px solid rgba(232,71,106,.2);
+      padding: 3rem 4rem;
+      display: flex; justify-content: center;
+      gap: 0; flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center; padding: 1rem 3rem;
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .stat:last-child { border-right: none; }
+    .stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 700; color: #ff8fab;
+      line-height: 1; display: block;
+    }
+    .stat .lbl { font-size: .78rem; color: rgba(255,255,255,.4); margin-top: .3rem; letter-spacing: .06em; text-transform: uppercase; }
+
+    /* ── PROGRAMS ── */
+    .programs {
+      padding: 6rem 4rem;
+      background: #0a0008;
+    }
+    .sec-label {
+      text-align: center; margin-bottom: 3rem;
+    }
+    .sec-label .tag {
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: #e8476a;
+      display: block; margin-bottom: .6rem;
+    }
+    .sec-label h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700;
+      color: #fff; line-height: 1.2;
+    }
+
+    .prog-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 1.2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .prog-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px; padding: 2rem 1.5rem;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .prog-card::before {
+      content:''; position:absolute; top:0;left:0;right:0;height:2px;
+      background: linear-gradient(90deg, #e8476a, #ff8fab);
+      opacity:0; transition:opacity .25s;
+    }
+    .prog-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(232,71,106,.3);
+      box-shadow: 0 20px 50px rgba(232,71,106,.15);
+    }
+    .prog-card:hover::before { opacity:1; }
+    .prog-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(232,71,106,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.1rem;
+    }
+    .prog-card h3 { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: .5rem; }
+    .prog-card p  { font-size: .82rem; color: rgba(255,255,255,.45); line-height: 1.65; }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      background: linear-gradient(135deg, #1a0010, #0d0020);
+      border-top: 1px solid rgba(232,71,106,.15);
+      border-bottom: 1px solid rgba(232,71,106,.15);
+      padding: 5rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .quote-section::before {
+      content:'';position:absolute;inset:0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(232,71,106,.08), transparent);
+    }
+    .quote-section blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-style: italic; font-weight: 400;
+      color: rgba(255,255,255,.9); max-width: 700px;
+      margin: 0 auto 1.2rem; line-height: 1.5;
+      position: relative; z-index: 1;
+    }
+    .quote-section cite {
+      font-size: .82rem; color: #ff8fab; font-style: normal;
+      font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      position: relative; z-index: 1; display: block;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 7rem 2rem; text-align: center;
+      background: #0a0008; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content:''; position:absolute;
+      top:50%;left:50%;transform:translate(-50%,-50%);
+      width:700px;height:700px;
+      background: radial-gradient(circle, rgba(232,71,106,.12), transparent 65%);
+      pointer-events:none;
+    }
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700;
+      color: #fff; line-height: 1.15; margin-bottom: 1rem;
+      position: relative; z-index: 1;
+    }
+    .cta-section h2 em { color: #ff6b8a; font-style: italic; }
+    .cta-section p {
+      color: rgba(255,255,255,.5); max-width: 440px;
+      margin: 0 auto 2.5rem; line-height: 1.7; font-size: .95rem;
+      position: relative; z-index: 1;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #e8476a; color: #fff;
+      padding: .9rem 2.5rem; border-radius: 4px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 8px 30px rgba(232,71,106,.4);
+      transition: background .2s, transform .15s, box-shadow .2s;
+      position: relative; z-index: 1;
+    }
+    .cta-btn:hover { background: #c73358; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,71,106,.5); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050004;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .foot-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 700; color: #fff;
+    }
+    .foot-brand span { color: #ff6b8a; }
+    footer p { font-size: .78rem; color: rgba(255,255,255,.25); }
+    footer a { color: #ff6b8a; text-decoration: none; font-size: .78rem; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .stats { padding: 2.5rem 1rem; }
+      .stat { padding: 1rem 1.5rem; border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .stat:last-child { border-bottom: none; }
+      .programs { padding: 4rem 1.5rem; }
+      .prog-grid { grid-template-columns: repeat(2,1fr); }
+      footer { padding: 2rem 1.5rem; flex-direction: column; }
+    }
+    @media(max-width: 500px) {
+      .prog-grid { grid-template-columns: 1fr; }
+      .email-row { flex-direction: column; padding: .5rem; border-radius: 10px; }
+      .email-row input { padding: .6rem .4rem; }
+      .tiles { grid-template-columns: repeat(4,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="brand">🌸 She <span>Can</span> Foundation</div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="window.location.href='form.html'">Contact Us</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="tiles">
+    <div class="tile t1">👩‍🎓</div><div class="tile t2">💻</div><div class="tile t3">🌸</div><div class="tile t4">👩‍💼</div><div class="tile t5">🚀</div><div class="tile t6">🤝</div><div class="tile t7">📚</div><div class="tile t8">💡</div>
+    <div class="tile t9">👩‍🔬</div><div class="tile t10">🌍</div><div class="tile t11">💪</div><div class="tile t12">🎯</div><div class="tile t13">👩‍🏫</div><div class="tile t14">🌱</div><div class="tile t15">✨</div><div class="tile t16">👩‍🎨</div>
+    <div class="tile t17">🏆</div><div class="tile t18">❤️</div><div class="tile t19">🎓</div><div class="tile t20">🌺</div><div class="tile t21">👑</div><div class="tile t22">🦋</div><div class="tile t23">⭐</div><div class="tile t24">🌟</div>
+    <div class="tile t25">👩‍⚕️</div><div class="tile t26">🎨</div><div class="tile t27">🌈</div><div class="tile t28">💎</div><div class="tile t29">🔑</div><div class="tile t30">🕊️</div><div class="tile t31">🌻</div><div class="tile t32">⚡</div>
+  </div>
+
+  <div class="hero-overlay"></div>
+  <div class="bottom-glow"></div>
+  <div class="bottom-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🌸 Empowering Women Since 2015</div>
+    <h1>Unlimited<br>Potential.<br><em>She Can.</em></h1>
+    <p class="tagline">Free programs. Real mentorship. Lasting change.</p>
+    <p class="sub">Join thousands of women building the future they deserve.<br>Enter your email to get started today.</p>
+    <div class="email-row">
+      <input type="email" id="heroEmail" placeholder="Enter your email address"/>
+      <button onclick="window.location.href='form.html'">Get Started <span class="arr">›</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="num">5,000+</span><div class="lbl">Women Empowered</div></div>
+  <div class="stat"><span class="num">120+</span><div class="lbl">Communities</div></div>
+  <div class="stat"><span class="num">18</span><div class="lbl">Active Programs</div></div>
+  <div class="stat"><span class="num">92%</span><div class="lbl">Success Rate</div></div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="programs">
+  <div class="sec-label">
+    <span class="tag">✦ What We Do</span>
+    <h2>Programs Built for Her</h2>
+  </div>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="prog-icon">🎓</div>
+      <h3>She Learns</h3>
+      <p>Scholarships and digital learning for girls in underserved communities.</p>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">💻</div>
+      <h3>She Codes</h3>
+      <p>Free coding bootcamps to launch careers in India's digital economy.</p>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🤝</div>
+      <h3>She Mentors</h3>
+      <p>One-on-one guidance from women who have walked the path before.</p>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🚀</div>
+      <h3>She Leads</h3>
+      <p>Leadership training to help women step up and lead with confidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <blockquote>"She Can gave me the tools, the courage, and the community to become who I was always meant to be."</blockquote>
+  <cite>— Priya Sharma, She Codes Graduate · Delhi 2023</cite>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Write<br><em>Your Story?</em></h2>
+  <p>Reach out to us today and take the first step toward the future you deserve.</p>
+  <a href="form.html" class="cta-btn">✉️ Contact Us</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">🌸 She <span>Can</span> Foundation</div>
+  <p>© 2025 She Can Foundation. All rights reserved.</p>
+  <a href="form.html">Contact Us →</a>
+</footer>
+
+<script>
+  // Navbar solid on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('solid', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.prog-card, .stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
